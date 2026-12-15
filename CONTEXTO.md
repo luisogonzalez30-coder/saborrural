@@ -145,3 +145,11 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 - Dirección corregida también en `sr-footer` y `sr-llegar` (ahora en el repo) y alt del logo sin "Costa Maule". Solo queda "Sector Lora $1.000" como nombre de zona de reparto.
 - Contraste de producto/carrito arreglado con CSS al inicio de `sr-header.liquid` (secciones `color-custom-*`). Pendiente menor: etiqueta "Sabor" del selector sigue algo tenue.
 - Al publicar v35, v34 queda obsoleto (v35 parte de v34).
+
+## Reconstrucción en tienda nueva — 15-dic-2026
+- La tienda original `saborruralcafeteria.myshopify.com` devuelve 402 (plan sin pagar; el usuario no la va a pagar). Sabor Rural se reconstruyó en la tienda conectada al conector Shopify: **`grwmk6-nt.myshopify.com`** (plan Basic, moneda EUR, país España).
+- Tema **"Sabor Rural v35"**, id 212064469335, SIN publicar (duplicado de Horizon + `sr-*` del commit 4346311). 6 plantillas y 37 assets verificados por checksum; header/footer-group reemplazados por `sr-header`/`sr-footer`.
+- Productos (ACTIVE y publicados en Online Store): `torta-encargo` (168 variantes), `kuchen-tarta-entera` (11; "Frambuesa miga" a 17000 es **supuesto**), `kuchen` (5 × 3000), `pie-de-limon`, `pie-de-coco`, `banoffee`, `tarta-snickers`, `tarta-chocolate-pistacho`, `gift-card-10000/15000/20000/30000` (productos normales: las gift cards nativas requieren activarse en el admin).
+- Colecciones `dulces` y `gift-cards`; páginas `tortas`, `carta`, `talleres`, `gift-cards` con su plantilla; redirect `/bio` → `/`; 20 archivos en Files (sr-nav-*, videos, logo y terraza tomados de `enlaces-assets/`).
+- **Faltan** (existían solo en la tienda vieja, no están en el repo): secciones `sr-cafe`, `sr-eventos`, `sr-faq`, `sr-novios` (referenciadas por `index.json`, hoy no se muestran); fotos `sr-g-*.jpg` (galería de tortas), `sr-cook-*.jpg`, `sr-encargo-corazon.jpg`.
+- **Pendiente del usuario:** moneda de la tienda a CLP + medio de pago (Mercado Pago); activar gift cards nativas; publicar el tema v35; quitar contraseña de la tienda si la tiene; enviar las fotos faltantes. Los enlaces con `saborruralcafeteria.myshopify.com` (index.html, conocimiento.md, bio) **no se cambian hasta publicar** el tema y tener dominio definitivo.
