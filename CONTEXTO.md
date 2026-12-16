@@ -169,7 +169,7 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 ## Home = réplica de la web Shopify anterior — 16-dic-2026
 - La home ya no es diseño propio: `web/scripts/portar-tema.mjs` (`npm run portar:tema`) renderiza con liquidjs las secciones de `tema-v12/` (header, hero, carta, kuchen, encargo, regala, talleres, trabajo, cookies, llegar, footer) a `web/src/generated/home.json`. Navidad excluida a pedido.
 - CSS base perdido (sr.css, sr-3d…) reconstruido en `web/src/app/sr.css` + `sr-lite.css`; abanicos en `LegacyRunner.tsx`.
-- Faltan fuentes de: novios, eventos, café, FAQ. Las demás páginas (/tortas, /kuchen, /carta…) aún usan el diseño propio.
+- Novios, eventos, café y FAQ no existían en el repo: se escribieron de nuevo en `web/theme-extra/*.html` (+ `sr-extra.css`) solo con datos de `conocimiento.md`; el script los inserta en el orden de `index.json`.
 
 ## Páginas con el estilo Shopify — 16-dic-2026
 - Todas las páginas públicas usan header/footer del tema (`components/Chrome.tsx`, desde `generated/home.json`).

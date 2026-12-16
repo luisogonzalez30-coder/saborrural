@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./sr.css";
 import "./sr-lite.css";
+import "./sr-extra.css";
 
 const head = localFont({ src: "./fonts/bricolage800.ttf", weight: "800", variable: "--f-head", display: "swap" });
 const body = localFont({

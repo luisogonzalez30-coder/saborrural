@@ -26,6 +26,8 @@ const pagesOut = {};
 for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true }))]) {
   if (def.type === 'sr-navidad') continue; // sección de temporada: omitida en la home nueva
   const f = T + "sections/" + def.type + ".liquid";
+  const extra = "theme-extra/" + def.type + ".html";
+  if (!fs.existsSync(f) && fs.existsSync(extra)) { out.push({ key, type: def.type, html: fs.readFileSync(extra, "utf8").replaceAll("target=\"_blank\" rel=\"noopener\"", ""), css: "", js: "" }); continue; }
   if (!fs.existsSync(f)) { console.log("falta sección:", def.type); continue; }
   const src = fs.readFileSync(f, "utf8");
   const sch = JSON.parse(src.match(/{%\s*schema\s*%}([\s\S]*?){%\s*endschema\s*%}/)[1]);

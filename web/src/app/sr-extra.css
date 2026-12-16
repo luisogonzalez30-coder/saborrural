@@ -1,0 +1,35 @@
+/* Novios, eventos, café y FAQ (secciones reconstruidas; las originales no estaban en el repo) */
+.sr .ex{padding:clamp(56px,9vw,110px) 0}
+.sr .ex h2{font:800 clamp(2rem,6vw,3.2rem)/1.05 var(--font-display);margin:.1em 0 .3em}
+.sr .ex h2 em{font-family:var(--font-chalk);font-style:normal;font-weight:700;color:var(--pink)}
+.sr .ex-panel{display:grid;gap:26px;padding:clamp(18px,3vw,34px);border-radius:28px;border:1px solid rgba(245,154,172,.35);background:linear-gradient(160deg,#3A1620,#12090C 70%);box-shadow:0 30px 60px -34px rgba(226,88,124,.7)}
+@media(min-width:820px){.sr .ex-panel{grid-template-columns:.8fr 1.2fr;align-items:center}}
+.sr .ex-photo{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.sr .ex-photo img{display:block;width:100%;height:auto}
+.sr .ex-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.sr .ex-steps li{display:flex;gap:12px;align-items:flex-start;color:#E3E1D8}
+.sr .ex-steps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#1A0A0F;font:800 14px var(--font-body)}
+.sr .ex-cards{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.sr .ex-cards{grid-template-columns:repeat(3,1fr)}}
+.sr .ex-cards article{padding:20px;border-radius:20px;border:1px solid var(--line);background:rgba(243,241,234,.04)}
+.sr .ex-cards h3{font:800 1.2rem var(--font-display);margin:0 0 8px}
+.sr .ex-cards p{margin:0;color:#D9D6CC}
+.sr .ex-facts{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.sr .ex-facts{grid-template-columns:repeat(3,1fr)}}
+.sr .ex-facts li{padding:16px 18px;border-radius:18px;border:1px solid rgba(245,154,172,.35);background:rgba(194,48,72,.12);display:grid;gap:4px}
+.sr .ex-facts b{font:800 1.4rem var(--font-display);color:#fff}
+.sr .ex-facts span{color:#D9D6CC;font-size:.95rem}
+.sr .ex-trio{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.sr .ex-trio{grid-template-columns:repeat(3,1fr)}}
+.sr .ex-trio figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.sr .ex-trio img{display:block;width:100%;height:auto}
+.sr .fq-list{display:grid;gap:10px;max-width:760px}
+.sr .fq-list details{border:1px solid var(--line);border-radius:16px;background:rgba(243,241,234,.04);padding:0 18px}
+.sr .fq-list details[open]{border-color:rgba(245,154,172,.55)}
+.sr .fq-list summary{cursor:pointer;list-style:none;padding:16px 0;font:800 1.05rem var(--font-display);display:flex;justify-content:space-between;gap:12px}
+.sr .fq-list summary::-webkit-details-marker{display:none}
+.sr .fq-list summary::after{content:"+";color:var(--pink);font-size:1.4rem;line-height:1}
+.sr .fq-list details[open] summary::after{content:"−"}
+.sr .fq-list p{margin:0 0 16px;color:#D9D6CC}
+.sr .fq-list a{color:var(--pink)}
+.sr .ex .eyebrow{color:var(--pink)}
