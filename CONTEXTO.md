@@ -165,3 +165,8 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 - `web/`: banner rotativo (6 láminas, foto completa sobre fondo difuminado), cinta animada, mosaico de 17 tortas, sección café, tira de cookies, vitrina de tartas, carta por categorías y botón flotante de WhatsApp (+56 9 9210 1764, solo consultas).
 - Fotos en `web/public/img/g/` (manifiesto en `web/src/lib/fotos.ts`). No se usaron las tortas con nombres de clientes (Sophia, Victoria, Gabriela). Los letreros en las fotos dicen "Costa Maule – Licantén": es la foto, no el texto del sitio.
 - Aviso técnico: probar con `127.0.0.1`, no `localhost` (puede resolver a un servidor viejo); si el HTML apunta a assets inexistentes, borrar `.next` y recompilar.
+
+## Home = réplica de la web Shopify anterior — 16-dic-2026
+- La home ya no es diseño propio: `web/scripts/portar-tema.mjs` (`npm run portar:tema`) renderiza con liquidjs las secciones de `tema-v12/` (header, hero, carta, kuchen, encargo, regala, talleres, trabajo, cookies, llegar, footer) a `web/src/generated/home.json`. Navidad excluida a pedido.
+- CSS base perdido (sr.css, sr-3d…) reconstruido en `web/src/app/sr.css` + `sr-lite.css`; abanicos en `LegacyRunner.tsx`.
+- Faltan fuentes de: novios, eventos, café, FAQ. Las demás páginas (/tortas, /kuchen, /carta…) aún usan el diseño propio.
