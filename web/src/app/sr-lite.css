@@ -1,0 +1,84 @@
+/* Sabor Rural: modo liviano.
+   Se activa con la clase "sr-lite" en <html> (ver sections/sr-header.liquid): celulares táctiles y equipos con
+   poca memoria o pocos núcleos. Quita lo que más pesa al desplazarse: filtros (brillo, sombras apiladas), desenfoque de fondo,
+   reflejos, escenas 3D y las animaciones que repintan (se dejan las baratas, ver puntos 6 y 7). El diseño, los colores y el contenido no cambian.
+   Para volver al modo completo: quitar la línea de sr-lite.css en sr-header.liquid. */
+
+/* 1. Sin animaciones CSS, sin filtros ni desenfoque de fondo */
+.sr-lite .sr *,.sr-lite .sr *::before,.sr-lite .sr *::after{
+  animation:none!important;
+  filter:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  will-change:auto!important;
+  scroll-behavior:auto!important}
+html.sr-lite{scroll-behavior:auto!important}
+
+/* 2. Tarjetas con "brillo apagado": un velo oscuro en vez de filter:brightness */
+.sr-lite .sr .ns::after,.sr-lite .sr .rc::after{content:"";position:absolute;inset:0;background:rgba(12,13,15,.5);transition:opacity .3s;pointer-events:none}
+.sr-lite .sr .ns.on::after,.sr-lite .sr .rc.front::after{opacity:0}
+
+/* 3. Abanicos y mapas en plano (sin perspectiva 3D) */
+.sr-lite .sr .nfan,.sr-lite .sr .fan,.sr-lite .sr .panels,.sr-lite .sr .gifts,.sr-lite .sr .cf-globe,
+.sr-lite .sr .chile-fig,.sr-lite .sr .maule-wrap{perspective:none!important}
+.sr-lite .sr .ns{transform:translateX(calc(var(--o,0)*var(--dx))) scale(calc(var(--sc,1) - var(--a,0)*.06))!important;transition:transform .35s ease,opacity .25s!important;box-shadow:0 12px 20px -14px rgba(0,0,0,.85)!important;outline:0!important}
+.sr-lite .sr .ns.on{outline:1.5px solid rgba(242,132,151,.85)!important}
+.sr-lite .sr .fcard{transform:translateX(calc(var(--o,0)*var(--dx))) scale(calc(1 - var(--a,0)*.07)) translateY(calc(var(--lift,0)*-12px))!important;transform-style:flat!important;transition:transform .35s ease,opacity .25s!important;box-shadow:0 12px 20px -14px rgba(0,0,0,.8)!important}
+.sr-lite .sr .fpanel{box-shadow:none!important}
+.sr-lite .sr .rc{transition:none!important;box-shadow:none!important;outline:0!important}
+.sr-lite .sr .ring-rot{transition:transform .7s ease!important}
+.sr-lite .sr .chile-svg,.sr-lite .sr .chile-lg,.sr-lite .sr .cf-ball{transform:none!important;transition:none!important}
+.sr-lite .sr .maule-plane{transform:none!important;transform-style:flat!important;transition:none!important}
+.sr-lite .sr .maule-plane .layer{display:none!important}
+.sr-lite .sr .maule-top{box-shadow:inset 0 0 0 1px rgba(242,132,151,.4)!important}
+.sr-lite .sr .pin{transform:translate(-50%,-100%)!important;transform-style:flat!important}
+.sr-lite .sr .pin-tag{transform:translateX(-50%)!important}
+.sr-lite .sr .gcard,.sr-lite .sr .gcard:hover{transform:none!important;transform-style:flat!important}
+
+/* 4. Sombras enormes y sombras de texto muy difusas */
+.sr-lite .sr .form,.sr-lite .sr .cc-bar,.sr-lite .sr .gf-panel,.sr-lite .sr .kc-panel{box-shadow:none!important}
+.sr-lite .sr .hero h1,.sr-lite .sr .hero .lead,.sr-lite .sr .cafe .sec-head h2,.sr-lite .sr .evento h2,.sr-lite .sr .evento .ev-lead{text-shadow:0 1px 6px rgba(0,0,0,.5)!important}
+
+/* 5. Transiciones largas de las fotos de la historia de novios */
+.sr-lite .sr .frame img{transition:opacity .4s ease!important;transform:none!important}
+
+/* 6. Animaciones que SÍ se mantienen: solo mueven transform/opacidad (las baratas) y corren únicamente
+      mientras la sección está en pantalla (la clase "live" la ponen los scripts de cada sección). */
+.sr-lite .sr .gf.live .gf-go::after{animation:gf-ring 2.4s ease-out infinite!important}
+.sr-lite .sr .cc.live .cc-go::after{animation:cc-ring 2.4s ease-out infinite!important}
+.sr-lite .sr .cc.live .cc-track{animation:cc-run 60s linear infinite!important;will-change:transform!important}
+.sr-lite .kc.live .kc-clock::after{animation:kc-ping 1.9s ease-out infinite!important}
+.sr-lite .cu.live .cu-urg-dot{animation:cu-blink 1.4s ease-out infinite!important}
+.sr-lite .sr .open-pill i{animation:ping 1.8s infinite!important}
+
+/* 7. Mapa y globo animados. La línea punteada se mueve a pocos cuadros por segundo (steps), que se ve igual de
+      "viva" pero repinta mucho menos. */
+.sr-lite #llegar.live .pin-head{animation:bob 2.4s ease-in-out infinite!important}
+.sr-lite #llegar.live .ripple{animation:pulse 2.4s ease-out infinite!important}
+.sr-lite #llegar.live .ripple.r2{animation-delay:1.2s!important}
+.sr-lite #llegar.live .chile-svg .pulse{animation:pulse 2.2s ease-out infinite!important}
+.sr-lite #llegar.live .maule-top .dash{animation:sr-dash 1.4s steps(8) infinite!important}
+.sr-lite #cafe.live .cf-dash{animation:sr-cfdash 1.4s steps(5) infinite!important}
+@keyframes sr-dash{to{stroke-dashoffset:-32}}
+@keyframes sr-cfdash{to{stroke-dashoffset:-18}}
+
+/* 8. "Nuestro trabajo": se arma con el mismo abanico plano de cookies y café (ver trabajoFan en sr-header.liquid).
+      La rueda 3D original (25 fotos en 3D) queda oculta. Si el script no alcanzara a armar el abanico, se muestra
+      una tira plana deslizable como respaldo. */
+html.sr-lite.tf-on .sr #ring,html.sr-lite.tf-on .sr .ring-ctrl,html.sr-lite.tf-on .sr #riTit{display:none!important}
+.sr-lite .sr .ns.off{display:none!important}
+.sr-lite .sr .tf-info{min-height:0!important;margin-top:4px}
+.sr-lite .sr .tf-info h3{font-size:clamp(1.6rem,4.6vw,2.2rem)}
+.sr-lite .sr .tf-pos{font:600 13.5px var(--font-body);letter-spacing:.14em;color:#B9BAAF;font-variant-numeric:tabular-nums}
+.sr-lite .sr .obra .ring-info{min-height:0!important}
+/* sin animación de entrada mientras la página carga: los abanicos aparecen ya en su lugar */
+html.sr-lite:not(.sr-ready) .sr .ns{transition:none!important}
+/* respaldo (solo si no se armó el abanico) */
+html.sr-lite:not(.tf-on) .sr .ring{height:auto!important;perspective:none!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;touch-action:pan-x pan-y!important;cursor:auto!important;padding:6px 16px 14px;scrollbar-width:none}
+html.sr-lite:not(.tf-on) .sr .ring::-webkit-scrollbar{display:none}
+html.sr-lite:not(.tf-on) .sr .ring::after{display:none!important}
+html.sr-lite:not(.tf-on) .sr .ring-rot{position:static!important;display:flex;gap:14px;width:max-content!important;height:auto!important;margin:0!important;transform:none!important;transform-style:flat!important;transition:none!important}
+html.sr-lite:not(.tf-on) .sr .rc{position:relative!important;inset:auto!important;flex:none;width:var(--cw);height:var(--ch);margin:0!important;transform:none!important;scroll-snap-align:center;-webkit-backface-visibility:visible!important;backface-visibility:visible!important}
+html.sr-lite:not(.tf-on) .sr .rc::after{display:none!important}
+
+/* 9. Botón verde de "diseño especial" en la página de tortas: pulso barato, solo mientras se ve */
+.sr-lite .tl.live .tl-esp-go::after{animation:tl-ring 2.2s ease-out infinite!important}
