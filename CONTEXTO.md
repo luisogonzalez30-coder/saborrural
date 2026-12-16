@@ -153,3 +153,8 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 - Colecciones `dulces` y `gift-cards`; páginas `tortas`, `carta`, `talleres`, `gift-cards` con su plantilla; redirect `/bio` → `/`; 20 archivos en Files (sr-nav-*, videos, logo y terraza tomados de `enlaces-assets/`).
 - **Faltan** (existían solo en la tienda vieja, no están en el repo): secciones `sr-cafe`, `sr-eventos`, `sr-faq`, `sr-novios` (referenciadas por `index.json`, hoy no se muestran); fotos `sr-g-*.jpg` (galería de tortas), `sr-cook-*.jpg`, `sr-encargo-corazon.jpg`.
 - **Pendiente del usuario:** moneda de la tienda a CLP + medio de pago (Mercado Pago); activar gift cards nativas; publicar el tema v35; quitar contraseña de la tienda si la tiene; enviar las fotos faltantes. Los enlaces con `saborruralcafeteria.myshopify.com` (index.html, conocimiento.md, bio) **no se cambian hasta publicar** el tema y tener dominio definitivo.
+
+## Sitio propio (reemplazo de Shopify) — 16-dic-2026
+- Código en `web/` (Next.js 15 + Supabase + Mercado Pago Checkout Pro, para Vercel). Guía completa y pasos de despliegue en `web/README.md`.
+- Verificado en local contra Postgres real + PostgREST: `schema.sql` y `seed.sql` (idempotentes), RLS (anon no escribe ni lee pedidos; admin sí), `npm run build`, API de pedidos (precio recalculado en servidor, fecha mínima, honeypot, slugs ajenos), webhook de MP (secreto, monto, idempotencia) y vistas en celular. **No probado:** login de admin (requiere Supabase Auth real) ni pago real con Mercado Pago.
+- Pendiente del usuario: crear proyecto Supabase, token de Mercado Pago, proyecto Vercel con Root Directory `web`, dominio. Confirmar precio de "Frambuesa miga" (supuesto 17.000).
