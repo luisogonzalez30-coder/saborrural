@@ -4,13 +4,13 @@ import type { MenuItem } from "@/lib/types";
 import type { SiteSettings } from "@/lib/catalog";
 import { clp, fechaLarga, waLink } from "@/lib/format";
 import { addDays, slotsFor, todayCL } from "@/lib/dates";
-import { emptyCustomer, useCheckout } from "./Checkout";
+import { emptyCustomer, useQuote } from "./Checkout";
 
 /** "Encarga tu kuchen" con las clases del tema Shopify original (kc-*). */
 export function KuchenOrder({ items, s }: { items: MenuItem[]; s: SiteSettings }) {
   const [qty, setQty] = useState<Record<string, number>>({});
   const [c, setC] = useState(emptyCustomer);
-  const { busy, error, submit } = useCheckout();
+  const { sent, send } = useQuote(s.whatsapp);
   const kuchenes = items.filter((i) => /^kuchen/i.test(i.name));
   const otros = items.filter((i) => !/^kuchen/i.test(i.name));
   const chosen = items.filter((i) => (qty[i.slug] ?? 0) > 0);
@@ -30,8 +30,8 @@ export function KuchenOrder({ items, s }: { items: MenuItem[]; s: SiteSettings }
   );
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (!ready) return;
-      submit({ kind: "tarta_entera", items: chosen.map((i) => ({ slug: i.slug, qty: qty[i.slug] })), pickup: { date: c.date, slot: c.slot },
-        customer: { name: c.name, phone: c.phone, email: c.email }, notes: c.notes, website: c.website }); }}>
+      send({ title: "Kuchen y tartas enteras", lines: chosen.map((i) => ({ name: i.name, detail: "pieza entera", qty: qty[i.slug], unit: i.price ?? 0 })),
+        customer: { name: c.name, phone: c.phone, email: c.email }, pickup: { date: c.date, slot: c.slot }, notes: c.notes }); }}>
       {!!kuchenes.length && <><p className="kc-gh">1 · Elige tu kuchen</p><div className="kc-flav" role="group" aria-label="Kuchen">{kuchenes.map(chip)}</div></>}
       <p className="kc-gh">{kuchenes.length ? "2 · O elige un pie o una tarta" : "Elige un pie o una tarta"}</p>
       <div className="kc-flav" role="group" aria-label="Pies y tartas">{otros.map(chip)}</div>
@@ -67,13 +67,13 @@ export function KuchenOrder({ items, s }: { items: MenuItem[]; s: SiteSettings }
         </div>
         <div className="hp" aria-hidden="true"><label>No completar<input tabIndex={-1} autoComplete="off" value={c.website} onChange={set("website")} /></label></div>
         <div className="kc-total"><span>Total (piezas enteras)</span><strong>{chosen.length ? clp(total) : "—"}</strong></div>
-        <p className="kc-note" role={error ? "alert" : undefined}>{error || (falta.length ? `${falta.map((i) => i.name).join(", ")} no tiene precio de pieza entera: consúltalo por WhatsApp.` : !c.date ? "Elige una fecha de retiro desde " + fechaLarga(min) + "." : `Pagas en línea con Mercado Pago y lo retiras el ${fechaLarga(c.date)} en el local.`)}</p>
+        <p className="kc-note" >{sent ? "Abrimos WhatsApp con tu cotización. Si no se abrió, toca el botón otra vez." : (falta.length ? `${falta.map((i) => i.name).join(", ")} no tiene precio de pieza entera: consúltalo por WhatsApp.` : !c.date ? "Elige una fecha de retiro desde " + fechaLarga(min) + "." : `Te enviamos la cotización por WhatsApp y lo retiras el ${fechaLarga(c.date)} en el local.`)}</p>
       </div>
 
-      <button type="submit" className="kc-go" disabled={!ready || busy}>
-        <span>{busy ? "Procesando…" : ready ? `Pagar ${clp(total)} y encargar` : chosen.length ? "Completa tus datos" : "Elige tu kuchen y paga en línea"}</span>
+      <button type="submit" className="kc-go" disabled={!ready}>
+        <span>{ready ? `Cotizar ${clp(total)} por WhatsApp` : chosen.length ? "Completa tus datos" : "Elige tu kuchen para cotizar"}</span>
       </button>
-      <p className="kc-fine">Pagas en línea con Mercado Pago y lo retiras desde el día siguiente en Sabor Rural, {s.address}.</p>
+      <p className="kc-fine">Cotización formal por WhatsApp y retiro desde el día siguiente en Sabor Rural, {s.address}.</p>
       <p className="kc-links"><a href={waLink(s.whatsapp, "Hola Sabor Rural, quiero consultar por un kuchen o tarta.")}>Prefiero consultar por WhatsApp</a><span aria-hidden="true">·</span><a href={waLink(s.whatsapp, "Hola Sabor Rural, ¿qué variedades de kuchen, pies y tartas tienen para encargar?")}>¿Buscas otra variedad? Consúltala</a><span aria-hidden="true">·</span><a href="/carta">Ver la carta</a></p>
     </form>
   );

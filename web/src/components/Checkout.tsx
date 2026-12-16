@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { addDays, slotsFor, todayCL } from "@/lib/dates";
 import type { OrderRequest } from "@/lib/types";
+import { quoteLink, type Quote } from "@/lib/cotizacion";
 
 export interface CustomerState { name: string; phone: string; email: string; notes: string; date: string; slot: string; website: string }
 export const emptyCustomer: CustomerState = { name: "", phone: "", email: "", notes: "", date: "", slot: "", website: "" };
@@ -62,4 +63,17 @@ export function CustomerFields({ value: v, onChange, withPickup, minDays, weekda
       <div className="hp" aria-hidden="true"><label>No completar<input tabIndex={-1} autoComplete="off" value={v.website} onChange={set("website")} /></label></div>
     </>
   );
+}
+
+
+/** Abre WhatsApp con la cotización formal (total incluido). No crea pedido ni cobra en línea. */
+export function useQuote(whatsapp: string) {
+  const [sent, setSent] = useState(false);
+  function send(q: Quote) {
+    const url = quoteLink(whatsapp, q);
+    const w = window.open(url, "_blank", "noopener");
+    if (!w) window.location.href = url;
+    setSent(true);
+  }
+  return { sent, send };
 }

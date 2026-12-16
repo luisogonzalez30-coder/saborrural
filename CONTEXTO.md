@@ -183,3 +183,6 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 - Quitado: Google Fonts del header (fuentes locales), videos sin uso (−4.8 MB), código muerto (CartaHome, Fotos, lib/fotos, CSS de banner/mosaico).
 - Verificado en build local: 320/390/768/1280 sin desbordes, sin imágenes rotas ni errores de consola; flujos torta/kuchen/gift card envían el payload correcto.
 - Pendiente del dueño: SUPABASE_SERVICE_ROLE_KEY, MP_ACCESS_TOKEN y MP_WEBHOOK_SECRET en Vercel; usuario admin; NEXT_PUBLIC_SITE_URL cuando haya dominio. Sin esas llaves /pedido/<id> da 500.
+
+## Compra por cotización en WhatsApp (dic-2026)
+Por decisión del dueño, los botones de compra (/tortas, /kuchen, /gift-cards) ya no crean pedido ni cobran con Mercado Pago: abren WhatsApp con una cotización formal (folio COT-aammdd-hhmm, cliente, detalle, total CLP, retiro, observaciones). Lógica en `web/src/lib/cotizacion.ts` y `useQuote` en `Checkout.tsx`. La API `/api/orders`, Mercado Pago y `/admin` siguen en el código pero sin uso; no hay registro de cotizaciones en la base. Esto reemplaza la regla anterior "pedidos por la web, WhatsApp solo consultas".

@@ -4,7 +4,7 @@ import type { CakeFlavor, CakePrice } from "@/lib/types";
 import type { SiteSettings } from "@/lib/catalog";
 import { clp, norm, waLink, fechaLarga } from "@/lib/format";
 import { addDays, slotsFor, todayCL } from "@/lib/dates";
-import { emptyCustomer, useCheckout } from "./Checkout";
+import { emptyCustomer, useQuote } from "./Checkout";
 
 const FILTERS: [string, string][] = [["all", "Todas"], ["manjar", "Con manjar"], ["chocolate", "Chocolate"], ["fruta", "Frutas"], ["panqueque", "Panqueque"]];
 
@@ -19,7 +19,7 @@ export function TortaConfigurator({ flavors, prices, s }: { flavors: CakeFlavor[
   const [occasion, setOccasion] = useState("Cumpleaños");
   const [msg, setMsg] = useState("");
   const [c, setC] = useState(emptyCustomer);
-  const { busy, error, submit } = useCheckout();
+  const { sent, send } = useQuote(s.whatsapp);
 
   const big = people === "mas";
   const n = big ? 0 : people;
@@ -38,8 +38,8 @@ export function TortaConfigurator({ flavors, prices, s }: { flavors: CakeFlavor[
 
   return (
     <form className="tl-main" onSubmit={(e) => { e.preventDefault(); if (!ready || !flavor || big) return;
-      submit({ kind: "torta", cake: { flavor: flavor.slug, people: n }, pickup: { date: c.date, slot: c.slot },
-        customer: { name: c.name, phone: c.phone, email: c.email }, notes, website: c.website }); }}>
+      send({ title: "Torta por encargo", lines: [{ name: `Torta ${flavor.name}`, detail: `${n} personas`, qty: 1, unit: price! }],
+        customer: { name: c.name, phone: c.phone, email: c.email }, pickup: { date: c.date, slot: c.slot }, notes }); }}>
       <div>
         <div className="tl-step">
           <h2><b>1</b>¿Para cuántas personas?</h2>
@@ -124,11 +124,11 @@ export function TortaConfigurator({ flavors, prices, s }: { flavors: CakeFlavor[
         </ul>
         <div className="tl-total"><span>Total</span><strong>{price != null ? clp(price) : "—"}</strong></div>
         <p className="tl-why">{why}</p>
-        {error && <p className="tl-why" role="alert" style={{ color: "#ff9a9a" }}>{error}</p>}
-        <button type="submit" className="tl-go" disabled={!ready || busy}>{busy ? "Procesando…" : "Pagar y agendar"}</button>
+        {sent && <p className="tl-why">Abrimos WhatsApp con tu cotización. Si no se abrió, toca el botón otra vez.</p>}
+        <button type="submit" className="tl-go" disabled={!ready}>Solicitar cotización por WhatsApp</button>
         <a className="tl-wa" href={prefer} target="_blank" rel="noopener">Prefiero consultar por WhatsApp</a>
         <p className="tl-esp-2">¿Diseño, fondant o algo especial? <a href={esp} target="_blank" rel="noopener">Escríbenos</a></p>
-        <p className="tl-fine">Pagas el total en línea con Mercado Pago y retiras gratis en el local. Tortas sin diseño: mínimo {s.cake_min_days - 1} días completos de anticipación.</p>
+        <p className="tl-fine">Te enviamos la cotización formal por WhatsApp con el total; coordinamos el pago ahí y retiras gratis en el local. Tortas sin diseño: mínimo {s.cake_min_days - 1} días completos de anticipación.</p>
       </aside>
     </form>
   );
