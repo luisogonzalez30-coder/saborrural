@@ -9,8 +9,10 @@ export function LegacyRunner({ scripts }: { scripts: string[] }) {
     }
     const fans = Array.from(document.querySelectorAll<HTMLElement>(".nfan:not(.tfan)"));
     fans.forEach(armarAbanico);
+    const cerrar = (e: Event) => { const d = (e.target as HTMLElement).closest("details.menu"); if (d && (e.target as HTMLElement).closest("a")) d.removeAttribute("open"); };
+    document.addEventListener("click", cerrar);
     document.dispatchEvent(new Event("DOMContentLoaded"));
-    return () => { document.documentElement.classList.remove("sr-lite", "tf-on", "sr-ready"); };
+    return () => { document.removeEventListener("click", cerrar); document.documentElement.classList.remove("sr-lite", "tf-on", "sr-ready"); };
   }, [scripts]);
   return null;
 }

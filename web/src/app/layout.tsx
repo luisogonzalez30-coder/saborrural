@@ -12,7 +12,7 @@ const body = localFont({
 });
 const script = localFont({ src: "./fonts/caveat700.ttf", weight: "700", variable: "--f-script", display: "swap" });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabor-rural-web-redes8.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -22,10 +22,21 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0C0D0F" };
 
+const LD = {
+  "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", name: "Sabor Rural", url: SITE,
+  telephone: "+56992101764", image: SITE + "/img/terraza.jpg",
+  address: { "@type": "PostalAddress", streetAddress: "Ruta J-60 km 95", addressLocality: "Licantén", addressRegion: "Maule", addressCountry: "CL" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "21:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "14:00", closes: "21:00" },
+  ],
+  sameAs: ["https://www.instagram.com/sabor_rural/"],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-CL" className={`${head.variable} ${body.variable} ${script.variable}`}>
-      <body>{children}</body>
+      <body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} /></body>
     </html>
   );
 }

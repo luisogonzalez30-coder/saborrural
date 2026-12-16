@@ -1,6 +1,6 @@
 {%- liquid
   assign wa = section.settings.whatsapp
-  assign wa_txt = 'Hola Sabor Rural, quiero hacer un pedido.' | url_encode
+  assign wa_txt = 'Hola Sabor Rural, quisiera consultar.' | url_encode
   assign url = section.settings.carta_url
   assign grande = false
   if section.settings.variante == 'grande'
@@ -88,7 +88,7 @@
         <a class="cc-go" href="{{ url }}">{{ section.settings.boton }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="cc-wa" href="https://wa.me/{{ wa }}?text={{ wa_txt }}" target="_blank" rel="noopener">o pide directo por WhatsApp</a>
+        <a class="cc-wa" href="https://wa.me/{{ wa }}?text={{ wa_txt }}" target="_blank" rel="noopener">o consulta por WhatsApp</a>
         <div class="cc-trust"><span>Hecho desde cero</span><span>Todos los medios de pago</span><span>Abierto todos los días</span></div>
         {%- if section.settings.cinta -%}
         <div class="cc-tick" aria-hidden="true">
@@ -120,7 +120,7 @@
           <a class="cc-go" href="{{ url }}">{{ section.settings.boton }}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <p style="text-align:center;margin-top:12px"><a class="cc-wa" style="margin:0" href="https://wa.me/{{ wa }}?text={{ wa_txt }}" target="_blank" rel="noopener">o pide por WhatsApp</a></p>
+          <p style="text-align:center;margin-top:12px"><a class="cc-wa" style="margin:0" href="https://wa.me/{{ wa }}?text={{ wa_txt }}" target="_blank" rel="noopener">o consulta por WhatsApp</a></p>
         </div>
       </div>
     </div>

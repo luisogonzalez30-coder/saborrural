@@ -99,3 +99,18 @@
 .sr .legal{margin:28px 0 0;color:#8E8F86;font-size:13px}
 .sr .obra .actions,.sr .obra-cta{justify-content:center;text-align:center}
 .sr .obra .wrap>p,.sr .obra .wrap>div:last-child{text-align:center}
+
+/* ===== Menú móvil del header ===== */
+.sr .menu{margin-left:auto;position:relative}
+.sr .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(243,241,234,.06);font:800 .95rem var(--font-display);color:#fff}
+.sr .menu summary::-webkit-details-marker{display:none}
+.sr .menu summary span{width:18px;height:2px;background:var(--pink);box-shadow:0 -6px 0 var(--pink),0 6px 0 var(--pink)}
+.sr .menu nav{position:absolute;right:0;top:calc(100% + 10px);width:min(86vw,320px);display:grid;gap:2px;padding:10px;border-radius:20px;border:1px solid rgba(245,154,172,.4);background:#14090D;box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.sr .menu nav a{padding:13px 14px;border-radius:12px;text-decoration:none;color:#F3F1EA;font:700 1rem var(--font-body)}
+.sr .menu nav a:hover,.sr .menu nav a:focus-visible{background:rgba(245,154,172,.14);color:var(--pink)}
+@media(min-width:1000px){.sr .menu{display:none}}
+
+/* ===== Accesibilidad: anclas bajo el header fijo y áreas táctiles ===== */
+.sr section[id]{scroll-margin-top:84px}
+.sr .cc-wa,.sr .tl-wa,.sr .tl-back,.sr .gp-back,.sr .cu-back,.sr .gp-alt,.sr .gp-alt2,.sr .cu-alt,.sr .kc-links a,.sr .foot a,.sr .tl-esp-2 a,.sr .alt a,.sr .fq-list a{display:inline-flex;align-items:center;min-height:44px}
+.sr .tl-esp-2,.sr .kc-links{line-height:1.2}

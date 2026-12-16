@@ -257,7 +257,7 @@
         <div class="tl-total"><span>Total</span><strong id="sTot">—</strong></div>
         <p class="tl-why" id="sWhy"></p>
         <button type="button" class="tl-go" id="sPay">Pagar y agendar</button>
-        <a class="tl-wa" id="sGo" href="#" target="_blank" rel="noopener">Prefiero pedir por WhatsApp</a>
+        <a class="tl-wa" id="sGo" href="#" target="_blank" rel="noopener">Prefiero consultar por WhatsApp</a>
         <p class="tl-esp-2">¿Diseño, fondant o algo especial? <a id="tlEsp2" href="https://wa.me/{{ wa }}?text={{ section.settings.esp_mensaje | url_encode }}" target="_blank" rel="noopener">Escríbenos</a></p>
         <p class="tl-fine">Pagas el total en línea con Mercado Pago y retiras gratis en el local. Tortas sin diseño: mínimo 3 días completos de anticipación.</p>
       </aside>
@@ -458,7 +458,7 @@
     var pay = $('sPay'), solo = big || DESIGN;
     pay.hidden = solo; pay.disabled = !!why; $('sWhy').textContent = why;
     pay.textContent = !why ? 'Pagar ' + clp(price) + ' y agendar' : 'Pagar y agendar';
-    $('sGo').textContent = solo ? (big ? 'Cotizar por WhatsApp' : 'Cotizar mi diseño por WhatsApp') : 'Prefiero pedir por WhatsApp';
+    $('sGo').textContent = solo ? (big ? 'Cotizar por WhatsApp' : 'Cotizar mi diseño por WhatsApp') : 'Prefiero consultar por WhatsApp';
     $('sGo').className = solo ? 'tl-go' : 'tl-wa';
     var e = 'Hola Sabor Rural, soy ' + nom + '. Mi torta lleva un diseño especial, fondant u otro requisito y quiero consultarlo.' +
       (big ? '\nTamaño: más de 40 personas.' : '\nTamaño: ' + st.n + ' personas.') + (row ? '\nSabor que me gusta: ' + row[0] + '.' : '') + (idea ? '\nIdea: ' + idea : '');

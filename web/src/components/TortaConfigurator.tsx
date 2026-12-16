@@ -31,7 +31,7 @@ export function TortaConfigurator({ flavors, prices, s }: { flavors: CakeFlavor[
   const set = (k: keyof typeof c) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setC({ ...c, [k]: e.target.value, ...(k === "date" ? { slot: "" } : {}) });
   const esp = waLink(s.whatsapp, "Hola Sabor Rural, mi torta lleva un diseño especial, fondant u otro requisito y quiero consultarlo.");
-  const prefer = waLink(s.whatsapp, `Hola Sabor Rural, quiero encargar una torta${flavor ? " " + flavor.name : ""}${big ? " para más de " + s.cake_max_people + " personas" : " para " + n + " personas"}${c.date ? " para el " + fechaLarga(c.date) : ""}.`);
+  const prefer = waLink(s.whatsapp, `Hola Sabor Rural, quiero consultar por una torta${flavor ? " " + flavor.name : ""}${big ? " para más de " + s.cake_max_people + " personas" : " para " + n + " personas"}${c.date ? " para el " + fechaLarga(c.date) : ""}.`);
   const why = !flavor ? "Elige un sabor." : big ? "Para más personas te cotizamos por WhatsApp." : !c.date ? "Elige fecha de retiro." : !c.slot ? "Elige horario de retiro." : c.name.trim().length < 2 ? "Falta tu nombre." : c.phone.trim().length < 8 ? "Falta tu teléfono." : "";
 
   const notes = [`Ocasión: ${occasion}`, msg && `Mensaje en la torta: ${msg}`, c.notes].filter(Boolean).join(" · ");
@@ -126,7 +126,7 @@ export function TortaConfigurator({ flavors, prices, s }: { flavors: CakeFlavor[
         <p className="tl-why">{why}</p>
         {error && <p className="tl-why" role="alert" style={{ color: "#ff9a9a" }}>{error}</p>}
         <button type="submit" className="tl-go" disabled={!ready || busy}>{busy ? "Procesando…" : "Pagar y agendar"}</button>
-        <a className="tl-wa" href={prefer} target="_blank" rel="noopener">Prefiero pedir por WhatsApp</a>
+        <a className="tl-wa" href={prefer} target="_blank" rel="noopener">Prefiero consultar por WhatsApp</a>
         <p className="tl-esp-2">¿Diseño, fondant o algo especial? <a href={esp} target="_blank" rel="noopener">Escríbenos</a></p>
         <p className="tl-fine">Pagas el total en línea con Mercado Pago y retiras gratis en el local. Tortas sin diseño: mínimo {s.cake_min_days - 1} días completos de anticipación.</p>
       </aside>

@@ -175,3 +175,11 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 - Todas las páginas públicas usan header/footer del tema (`components/Chrome.tsx`, desde `generated/home.json`).
 - `/carta`: liquid en runtime (`lib/legacy.ts`, plantillas en `web/theme/`), precios de Supabase, sin carrito. `/talleres`, `/tortas`, `/gift-cards`: HTML+CSS portados (`generated/pages.json`, `npm run portar:tema`); `/tortas`, `/kuchen`, `/gift-cards` con formularios React (`TortaConfigurator`, `KuchenOrder`, `GiftCards`) que usan las clases originales (tl-*, kc-*, gp-*) y pagan por Mercado Pago vía `/api/orders`.
 - Home: el botón de kuchen lleva a `/kuchen`. `liquidjs` ahora es dependencia (no dev).
+
+## Auditoría completa (dic-2026)
+- Header: se quitó el botón "Ver la carta"; en móvil hay menú `<details class="menu">` (el nav se oculta bajo 1000px). Se quitaron la barra de acciones rápidas (dock) y la sección Eventos.
+- Textos: WhatsApp es solo para consultas; reservas y pedidos van por la web.
+- Añadido: favicon/iconos, robots.txt, sitemap.xml, página 404, JSON-LD CafeOrCoffeeShop, h1 en /kuchen y /bio, headers de seguridad (next.config.ts), límite 8 pedidos/10 min por IP en /api/orders (en memoria), áreas táctiles ≥44px, scroll-margin de anclas.
+- Quitado: Google Fonts del header (fuentes locales), videos sin uso (−4.8 MB), código muerto (CartaHome, Fotos, lib/fotos, CSS de banner/mosaico).
+- Verificado en build local: 320/390/768/1280 sin desbordes, sin imágenes rotas ni errores de consola; flujos torta/kuchen/gift card envían el payload correcto.
+- Pendiente del dueño: SUPABASE_SERVICE_ROLE_KEY, MP_ACCESS_TOKEN y MP_WEBHOOK_SECRET en Vercel; usuario admin; NEXT_PUBLIC_SITE_URL cuando haya dominio. Sin esas llaves /pedido/<id> da 500.

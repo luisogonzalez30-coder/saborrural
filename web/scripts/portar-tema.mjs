@@ -14,7 +14,9 @@ const MAP = { "sr-terraza-banner.jpg": "../terraza.jpg", "sr-encargo-corazon.jpg
   "sr-obra-corazon-rosas.jpg": "torta-corazon-rosas", "sr-obra-frambuesa.jpg": "torta-frambuesa-manjar", "sr-obra-cumple.jpg": "torta-chocolate-manjar", "sr-g-bluey.jpg": "torta-bluey", "sr-obra-guindas.jpg": "torta-corazon-burdeos", "sr-tartas-vitrina.jpg": "vitrina-tartas", "sr-torta-mariposas.jpg": "torta-mariposas-rosa",
   "sr-cook-limon.jpg": "cookie-limon-amapola", "sr-cook-pistacho.jpg": "cookie-pistacho-b", "sr-cook-pistacho2.jpg": "cookie-pistacho-b", "sr-cook-marshmallow.jpg": "cookie-smores", "sr-cook-oreo.jpg": "cookie-oreo" };
 fs.mkdirSync("public/img/old", { recursive: true }); fs.mkdirSync("public/old", { recursive: true });
-for (const f of fs.readdirSync(T + "archivos")) fs.copyFileSync(T + "archivos/" + f, "public/img/old/" + f);
+const SKIP = /(como-encargar|navidad)/;
+for (const f of fs.readdirSync("public/img/old")) if (SKIP.test(f)) fs.rmSync("public/img/old/" + f);
+for (const f of fs.readdirSync(T + "archivos")) if (!SKIP.test(f)) fs.copyFileSync(T + "archivos/" + f, "public/img/old/" + f);
 for (const f of fs.readdirSync(T + "assets")) fs.copyFileSync(T + "assets/" + f, "public/old/" + f);
 for (const [k, v] of Object.entries(MAP)) fs.copyFileSync(v.startsWith("../") ? "public/img/" + v.slice(3) : "public/img/g/" + v + ".jpg", "public/img/old/" + k);
 const AVAIL = new Set(fs.readdirSync("public/img/old"));
@@ -42,7 +44,7 @@ for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true })
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
   const js = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n;\n");
   html = html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, "").replace(/<script[^>]*>[\s\S]*?<\/script>/g, "");
-  const fix = (t) => t.replaceAll("/pages/talleres", "/talleres").replaceAll("/#talleres", "/talleres").replaceAll("/pages/carta", "/carta").replaceAll("/pages/gift-cards", "/gift-cards").replaceAll("/pages/tortas", "/tortas").replaceAll("/collections/", "/carta#").replaceAll("target=\"_blank\" rel=\"noopener\"", "");
+  const fix = (t) => t.replace(/<link[^>]*(fonts\.googleapis|fonts\.gstatic)[^>]*>\s*/g, "").replaceAll("/pages/talleres", "/talleres").replaceAll("/#talleres", "/talleres").replaceAll("/pages/carta", "/carta").replaceAll("/pages/gift-cards", "/gift-cards").replaceAll("/pages/tortas", "/tortas").replaceAll("/collections/", "/carta#").replaceAll("target=\"_blank\" rel=\"noopener\"", "");
   const jsOut = def.type === "sr-header" ? js.replace(/if \(!\(touch[^\n]*return;/, "") : js;
   let rec = { key, type: def.type, html: fix(html), css, js: jsOut };
   if (key === "kuchen") rec.js = "";

@@ -6,7 +6,19 @@ import type { OrderRequest } from "@/lib/types";
 
 export const runtime = "nodejs";
 
+// Límite simple por IP (en memoria: frena abuso básico; cada instancia lleva su propia cuenta).
+const hits = new Map<string, number[]>();
+function limited(ip: string): boolean {
+  const now = Date.now(), win = 10 * 60_000, max = 8;
+  const list = (hits.get(ip) ?? []).filter((t) => now - t < win);
+  list.push(now); hits.set(ip, list);
+  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < win)) hits.delete(k);
+  return list.length > max;
+}
+
 export async function POST(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "anon";
+  if (limited(ip)) return NextResponse.json({ error: "Demasiados intentos. Espera unos minutos o escríbenos por WhatsApp." }, { status: 429 });
   let body: OrderRequest;
   try { body = await req.json(); } catch { return NextResponse.json({ error: "JSON inválido" }, { status: 400 }); }
 

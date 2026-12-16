@@ -74,7 +74,7 @@ export function KuchenOrder({ items, s }: { items: MenuItem[]; s: SiteSettings }
         <span>{busy ? "Procesando…" : ready ? `Pagar ${clp(total)} y encargar` : chosen.length ? "Completa tus datos" : "Elige tu kuchen y paga en línea"}</span>
       </button>
       <p className="kc-fine">Pagas en línea con Mercado Pago y lo retiras desde el día siguiente en Sabor Rural, {s.address}.</p>
-      <p className="kc-links"><a href={waLink(s.whatsapp, "Hola Sabor Rural, quiero encargar un kuchen o tarta para mañana.")}>Prefiero pedir por WhatsApp</a><span aria-hidden="true">·</span><a href={waLink(s.whatsapp, "Hola Sabor Rural, ¿qué variedades de kuchen, pies y tartas tienen para encargar?")}>¿Buscas otra variedad? Consúltala</a><span aria-hidden="true">·</span><a href="/carta">Ver la carta</a></p>
+      <p className="kc-links"><a href={waLink(s.whatsapp, "Hola Sabor Rural, quiero consultar por un kuchen o tarta.")}>Prefiero consultar por WhatsApp</a><span aria-hidden="true">·</span><a href={waLink(s.whatsapp, "Hola Sabor Rural, ¿qué variedades de kuchen, pies y tartas tienen para encargar?")}>¿Buscas otra variedad? Consúltala</a><span aria-hidden="true">·</span><a href="/carta">Ver la carta</a></p>
     </form>
   );
 }
