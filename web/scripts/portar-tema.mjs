@@ -11,16 +11,18 @@ const raw = fs.readFileSync(T + "templates/index.json", "utf8"); const idx = JSO
 // fotos originales que ya no existen en el repo -> fotos propias equivalentes (public/img/g)
 const MAP = { "sr-terraza-banner.jpg": "../terraza.jpg", "sr-encargo-corazon.jpg": "../navidad-torta.jpg", "sr-obra-oreo.jpg": "torta-oreo", "sr-obra-corazon-rojo.jpg": "torta-corazon-roja",
   "sr-obra-cafe-brownie.jpg": "brownie-cafe", "sr-obra-lucuma.jpg": "torta-almendras", "sr-obra-lazo.jpg": "torta-cafe-lazo", "sr-obra-pistacho.jpg": "tarta-pistacho-chocolate",
-  "sr-obra-corazon-rosas.jpg": "torta-corazon-rosas", "sr-obra-frambuesa.jpg": "torta-frambuesa-manjar", "sr-obra-cumple.jpg": "torta-chocolate-manjar", "sr-g-bluey.jpg": "torta-bluey",
+  "sr-obra-corazon-rosas.jpg": "torta-corazon-rosas", "sr-obra-frambuesa.jpg": "torta-frambuesa-manjar", "sr-obra-cumple.jpg": "torta-chocolate-manjar", "sr-g-bluey.jpg": "torta-bluey", "sr-tartas-vitrina.jpg": "vitrina-tartas", "sr-torta-mariposas.jpg": "torta-mariposas-rosa",
   "sr-cook-limon.jpg": "cookie-limon-amapola", "sr-cook-pistacho.jpg": "cookie-pistacho-b", "sr-cook-pistacho2.jpg": "cookie-pistacho-b", "sr-cook-marshmallow.jpg": "cookie-smores", "sr-cook-oreo.jpg": "cookie-oreo" };
 fs.mkdirSync("public/img/old", { recursive: true }); fs.mkdirSync("public/old", { recursive: true });
 for (const f of fs.readdirSync(T + "archivos")) fs.copyFileSync(T + "archivos/" + f, "public/img/old/" + f);
 for (const f of fs.readdirSync(T + "assets")) fs.copyFileSync(T + "assets/" + f, "public/old/" + f);
 for (const [k, v] of Object.entries(MAP)) fs.copyFileSync(v.startsWith("../") ? "public/img/" + v.slice(3) : "public/img/g/" + v + ".jpg", "public/img/old/" + k);
 const AVAIL = new Set(fs.readdirSync("public/img/old"));
-const out = [];
+const out = []; const arguments_page = (k) => k === "p_talleres";
 const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.map((k) => ({ key: k, def: idx.sections[k] })), { key: 'footer', def: { type: 'sr-footer' } }];
-for (const { key, def } of ORDER) {
+const PAGES = [{ key: "p_talleres", def: JSON.parse(fs.readFileSync(T + "templates/page.talleres.json", "utf8").replace(/^[^{]*/, "")).sections.main }];
+const pagesOut = {};
+for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true }))]) {
   if (def.type === 'sr-navidad') continue; // sección de temporada: omitida en la home nueva
   const f = T + "sections/" + def.type + ".liquid";
   if (!fs.existsSync(f)) { console.log("falta sección:", def.type); continue; }
@@ -37,11 +39,12 @@ for (const { key, def } of ORDER) {
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
   const js = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n;\n");
   html = html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, "").replace(/<script[^>]*>[\s\S]*?<\/script>/g, "");
-  const fix = (t) => t.replaceAll("/pages/talleres", "/#talleres").replaceAll("/collections/", "/carta#").replaceAll("target=\"_blank\" rel=\"noopener\"", "");
+  const fix = (t) => t.replaceAll("/pages/talleres", "/talleres").replaceAll("/#talleres", "/talleres").replaceAll("/pages/carta", "/carta").replaceAll("/pages/gift-cards", "/gift-cards").replaceAll("/pages/tortas", "/tortas").replaceAll("/collections/", "/carta#").replaceAll("target=\"_blank\" rel=\"noopener\"", "");
   const jsOut = def.type === "sr-header" ? js.replace(/if \(!\(touch[^\n]*return;/, "") : js;
-  out.push({ key, type: def.type, html: fix(html), css, js: jsOut });
+  const rec = { key, type: def.type, html: fix(html), css, js: jsOut };
+  if (arguments_page(key)) pagesOut[key] = rec; else out.push(rec);
 }
-fs.writeFileSync("src/generated/home.json", JSON.stringify(out));
+fs.writeFileSync("src/generated/home.json", JSON.stringify(out)); fs.writeFileSync("src/generated/pages.json", JSON.stringify(pagesOut));
 const imgs = new Set(out.flatMap((s) => [...s.html.matchAll(/\/img\/old\/([\w.\-]+)/g)].map((m) => m[1])));
 const have = new Set(fs.readdirSync(T + "archivos")); const miss = [...imgs].filter((i) => !have.has(i));
 console.log("secciones:", out.map((s) => s.type).join(", ")); console.log("imágenes usadas:", imgs.size, "· faltan:", miss.length); console.log(miss.join("\n"));

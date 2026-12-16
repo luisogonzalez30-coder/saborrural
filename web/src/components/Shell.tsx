@@ -1,10 +1,6 @@
-import { Header } from "./Header";
-import { Footer } from "./Footer";
-import { getSettings } from "@/lib/catalog";
-import { WhatsAppFab } from "./WhatsAppFab";
+import { Chrome } from "./Chrome";
 
-/** Marco común de las páginas públicas. */
+/** Marco común de las páginas públicas (header y footer del tema original). */
 export async function Shell({ children }: { children: React.ReactNode }) {
-  const s = await getSettings();
-  return (<><Header /><main>{children}</main><Footer s={s} /><WhatsAppFab phone={s.whatsapp} /></>);
+  return <Chrome>{children}</Chrome>;
 }

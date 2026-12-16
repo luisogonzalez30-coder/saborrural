@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/carta": ["./theme/**/*"] },
   async redirects() {
     // URLs de la tienda Shopify anterior → rutas nuevas (conserva enlaces ya compartidos).
     return [
