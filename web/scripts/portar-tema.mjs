@@ -11,16 +11,17 @@ const raw = fs.readFileSync(T + "templates/index.json", "utf8"); const idx = JSO
 // fotos originales que ya no existen en el repo -> fotos propias equivalentes (public/img/g)
 const MAP = { "sr-terraza-banner.jpg": "../terraza.jpg", "sr-encargo-corazon.jpg": "../navidad-torta.jpg", "sr-obra-oreo.jpg": "torta-oreo", "sr-obra-corazon-rojo.jpg": "torta-corazon-roja",
   "sr-obra-cafe-brownie.jpg": "brownie-cafe", "sr-obra-lucuma.jpg": "torta-almendras", "sr-obra-lazo.jpg": "torta-cafe-lazo", "sr-obra-pistacho.jpg": "tarta-pistacho-chocolate",
-  "sr-obra-corazon-rosas.jpg": "torta-corazon-rosas", "sr-obra-frambuesa.jpg": "torta-frambuesa-manjar", "sr-obra-cumple.jpg": "torta-chocolate-manjar", "sr-g-bluey.jpg": "torta-bluey", "sr-tartas-vitrina.jpg": "vitrina-tartas", "sr-torta-mariposas.jpg": "torta-mariposas-rosa",
+  "sr-obra-corazon-rosas.jpg": "torta-corazon-rosas", "sr-obra-frambuesa.jpg": "torta-frambuesa-manjar", "sr-obra-cumple.jpg": "torta-chocolate-manjar", "sr-g-bluey.jpg": "torta-bluey", "sr-obra-guindas.jpg": "torta-corazon-burdeos", "sr-tartas-vitrina.jpg": "vitrina-tartas", "sr-torta-mariposas.jpg": "torta-mariposas-rosa",
   "sr-cook-limon.jpg": "cookie-limon-amapola", "sr-cook-pistacho.jpg": "cookie-pistacho-b", "sr-cook-pistacho2.jpg": "cookie-pistacho-b", "sr-cook-marshmallow.jpg": "cookie-smores", "sr-cook-oreo.jpg": "cookie-oreo" };
 fs.mkdirSync("public/img/old", { recursive: true }); fs.mkdirSync("public/old", { recursive: true });
 for (const f of fs.readdirSync(T + "archivos")) fs.copyFileSync(T + "archivos/" + f, "public/img/old/" + f);
 for (const f of fs.readdirSync(T + "assets")) fs.copyFileSync(T + "assets/" + f, "public/old/" + f);
 for (const [k, v] of Object.entries(MAP)) fs.copyFileSync(v.startsWith("../") ? "public/img/" + v.slice(3) : "public/img/g/" + v + ".jpg", "public/img/old/" + k);
 const AVAIL = new Set(fs.readdirSync("public/img/old"));
-const out = []; const arguments_page = (k) => k === "p_talleres";
+const out = []; const arguments_page = (k) => k.startsWith("p_");
 const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.map((k) => ({ key: k, def: idx.sections[k] })), { key: 'footer', def: { type: 'sr-footer' } }];
-const PAGES = [{ key: "p_talleres", def: JSON.parse(fs.readFileSync(T + "templates/page.talleres.json", "utf8").replace(/^[^{]*/, "")).sections.main }];
+const tpl = (n) => JSON.parse(fs.readFileSync(T + "templates/page." + n + ".json", "utf8").replace(/^[^{]*/, "")).sections.main;
+const PAGES = [{ key: "p_talleres", def: tpl("talleres") }, { key: "p_tortas", def: tpl("tortas") }, { key: "p_gift", def: tpl("gift-cards") }];
 const pagesOut = {};
 for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true }))]) {
   if (def.type === 'sr-navidad') continue; // sección de temporada: omitida en la home nueva
@@ -41,7 +42,19 @@ for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true })
   html = html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, "").replace(/<script[^>]*>[\s\S]*?<\/script>/g, "");
   const fix = (t) => t.replaceAll("/pages/talleres", "/talleres").replaceAll("/#talleres", "/talleres").replaceAll("/pages/carta", "/carta").replaceAll("/pages/gift-cards", "/gift-cards").replaceAll("/pages/tortas", "/tortas").replaceAll("/collections/", "/carta#").replaceAll("target=\"_blank\" rel=\"noopener\"", "");
   const jsOut = def.type === "sr-header" ? js.replace(/if \(!\(touch[^\n]*return;/, "") : js;
-  const rec = { key, type: def.type, html: fix(html), css, js: jsOut };
+  let rec = { key, type: def.type, html: fix(html), css, js: jsOut };
+  if (key === "kuchen") rec.js = "";
+  if (key === "kuchen") rec.html = rec.html.replace(/<p class="kc-gh">1[\s\S]*?(?=<p class="kc-fine">)/, '<a class="kc-go" href="/kuchen" style="text-decoration:none"><span>Elige tu kuchen y paga en línea</span></a>\n          ');
+  if (key === "p_tortas") {
+    let h = rec.html.replace(/<div class="tl-vid"[\s\S]*?<\/div>\s*(?=<\/div>\s*<\/section>)/, "");
+    const a = h.indexOf('<section class="tl-hero"'), b = h.indexOf('<div class="tl-w" id="tl-pasos">'), c = h.indexOf('<section class="tl-insp"');
+    const d = h.lastIndexOf("</div>", h.lastIndexOf("</div>") - 1);
+    rec = { key, type: def.type, css, js: "", pre: h.slice(a, b), post: h.slice(c, d) };
+  }
+  if (key === "p_gift") {
+    const h = rec.html, a = h.indexOf('<section'), b = h.indexOf('<ol class="gp-steps">'), b0 = h.lastIndexOf('<div class="gp-wrap">', b), c = h.lastIndexOf("</div>", h.indexOf("</section>"));
+    rec = { key, type: def.type, css, js: "", pre: h.slice(a, b0), post: h.slice(b, c) };
+  }
   if (arguments_page(key)) pagesOut[key] = rec; else out.push(rec);
 }
 fs.writeFileSync("src/generated/home.json", JSON.stringify(out)); fs.writeFileSync("src/generated/pages.json", JSON.stringify(pagesOut));

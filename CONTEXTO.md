@@ -170,3 +170,8 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 - La home ya no es diseño propio: `web/scripts/portar-tema.mjs` (`npm run portar:tema`) renderiza con liquidjs las secciones de `tema-v12/` (header, hero, carta, kuchen, encargo, regala, talleres, trabajo, cookies, llegar, footer) a `web/src/generated/home.json`. Navidad excluida a pedido.
 - CSS base perdido (sr.css, sr-3d…) reconstruido en `web/src/app/sr.css` + `sr-lite.css`; abanicos en `LegacyRunner.tsx`.
 - Faltan fuentes de: novios, eventos, café, FAQ. Las demás páginas (/tortas, /kuchen, /carta…) aún usan el diseño propio.
+
+## Páginas con el estilo Shopify — 16-dic-2026
+- Todas las páginas públicas usan header/footer del tema (`components/Chrome.tsx`, desde `generated/home.json`).
+- `/carta`: liquid en runtime (`lib/legacy.ts`, plantillas en `web/theme/`), precios de Supabase, sin carrito. `/talleres`, `/tortas`, `/gift-cards`: HTML+CSS portados (`generated/pages.json`, `npm run portar:tema`); `/tortas`, `/kuchen`, `/gift-cards` con formularios React (`TortaConfigurator`, `KuchenOrder`, `GiftCards`) que usan las clases originales (tl-*, kc-*, gp-*) y pagan por Mercado Pago vía `/api/orders`.
+- Home: el botón de kuchen lleva a `/kuchen`. `liquidjs` ahora es dependencia (no dev).
