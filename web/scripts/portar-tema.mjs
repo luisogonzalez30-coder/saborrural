@@ -9,7 +9,7 @@ e.registerFilter("json", (v) => JSON.stringify(v)); e.registerFilter("url_encode
 e.registerFilter("money", (v) => v); e.registerFilter("c", (v) => v); e.registerFilter("document", (v) => v);
 const raw = fs.readFileSync(T + "templates/index.json", "utf8"); const idx = JSON.parse(raw.slice(raw.indexOf("{")));
 // fotos originales que ya no existen en el repo -> fotos propias equivalentes (public/img/g)
-const MAP = { "sr-terraza-banner.jpg": "../terraza.jpg", "sr-encargo-corazon.jpg": "../navidad-torta.jpg", "sr-obra-oreo.jpg": "torta-oreo", "sr-obra-corazon-rojo.jpg": "torta-corazon-roja",
+const MAP = { "sr-terraza-banner.jpg": "../terraza.jpg", "sr-encargo-corazon.jpg": "torta-mariposas-rosa", "sr-obra-oreo.jpg": "torta-oreo", "sr-obra-corazon-rojo.jpg": "torta-corazon-roja",
   "sr-obra-cafe-brownie.jpg": "brownie-cafe", "sr-obra-lucuma.jpg": "torta-almendras", "sr-obra-lazo.jpg": "torta-cafe-lazo", "sr-obra-pistacho.jpg": "tarta-pistacho-chocolate",
   "sr-obra-corazon-rosas.jpg": "torta-corazon-rosas", "sr-obra-frambuesa.jpg": "torta-frambuesa-manjar", "sr-obra-cumple.jpg": "torta-chocolate-manjar", "sr-g-bluey.jpg": "torta-bluey", "sr-obra-guindas.jpg": "torta-corazon-burdeos", "sr-tartas-vitrina.jpg": "vitrina-tartas", "sr-torta-mariposas.jpg": "torta-mariposas-rosa",
   "sr-cook-limon.jpg": "cookie-limon-amapola", "sr-cook-pistacho.jpg": "cookie-pistacho-b", "sr-cook-pistacho2.jpg": "cookie-pistacho-b", "sr-cook-marshmallow.jpg": "cookie-smores", "sr-cook-oreo.jpg": "cookie-oreo" };
