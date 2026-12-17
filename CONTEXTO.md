@@ -186,9 +186,3 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 
 ## Compra por cotización en WhatsApp (dic-2026)
 Por decisión del dueño, los botones de compra (/tortas, /kuchen, /gift-cards) ya no crean pedido ni cobran con Mercado Pago: abren WhatsApp con una cotización formal (folio COT-aammdd-hhmm, cliente, detalle, total CLP, retiro, observaciones). Lógica en `web/src/lib/cotizacion.ts` y `useQuote` en `Checkout.tsx`. La API `/api/orders`, Mercado Pago y `/admin` siguen en el código pero sin uso; no hay registro de cotizaciones en la base. Esto reemplaza la regla anterior "pedidos por la web, WhatsApp solo consultas".
-
-## Estructura por páginas (dic-2026)
-- La portada `/` es un menú corto: hero → `explora` (tarjetas con foto a cada sección) → encargo (reel `public/video/tortas.mp4`) → visitanos → footer. Lista en `src/app/page.tsx` (`HOME`).
-- Cada sección larga tiene su página: `/novios`, `/cookies`, `/cafe`, `/galeria` (trabajo, 24 fotos), `/visitanos` (reseñas + llegar), `/preguntas`, más `/kuchen`, `/tortas`, `/carta`, `/talleres`, `/gift-cards`. Se arman con `components/SeccionPage.tsx` a partir de `generated/home.json` (la clave `kuchen` debe seguir ahí: /kuchen la consume).
-- El portar (`npm run portar:tema`) reescribe los anclas `/#x` a las páginas nuevas. Sección nueva en `theme-extra/sr-explora.html`, estilos `.xp-*` en `sr-extra.css`.
-- Visítanos: 4,6 en Google Maps con enlace a la ficha, sin cifra de reseñas ni mapa incrustado, pet friendly, horario. Hero y carta sin pastillas/botones extra.
