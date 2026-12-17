@@ -186,3 +186,6 @@ Léelo entero antes de trabajar. Es la memoria común entre conversaciones: lo q
 
 ## Compra por cotización en WhatsApp (dic-2026)
 Por decisión del dueño, los botones de compra (/tortas, /kuchen, /gift-cards) ya no crean pedido ni cobran con Mercado Pago: abren WhatsApp con una cotización formal (folio COT-aammdd-hhmm, cliente, detalle, total CLP, retiro, observaciones). Lógica en `web/src/lib/cotizacion.ts` y `useQuote` en `Checkout.tsx`. La API `/api/orders`, Mercado Pago y `/admin` siguen en el código pero sin uso; no hay registro de cotizaciones en la base. Esto reemplaza la regla anterior "pedidos por la web, WhatsApp solo consultas".
+
+## Decisión: se mantiene la portada larga (dic-2026)
+Se probó una portada corta con menú Explora y una página por sección; el dueño pidió volver a la versión anterior (portada larga completa). Se revirtió (commits 5147677 y 6b34d4a). No volver a dividir la portada sin que lo pida.
