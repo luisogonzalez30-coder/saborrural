@@ -34,14 +34,11 @@ const EXTRA = [
   ["cookie-pistacho-b", "Cookies", "Cookie de pistacho", "", ""],
   ["cookie-smores", "Cookies", "Cookie s'mores", "Cookie con chocolate y marshmallow.", ""],
   ["cookie-limon-amapola", "Cookies", "Cookie de limón y amapola", "", ""],
-  ["cafe-latte-art", "Café", "Latte art", "Café de especialidad preparado al momento.", ""],
-  ["cafe-espresso", "Café", "Espresso", "", ""],
-  ["cafe-tamper", "Café", "Preparación del espresso", "", ""],
 ];
 for (const [f] of EXTRA) fs.copyFileSync("public/img/g/" + f + ".jpg", "public/img/old/sr-x-" + f + ".jpg");
 const AVAIL = new Set(fs.readdirSync("public/img/old"));
 const out = []; const arguments_page = (k) => k.startsWith("p_");
-const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.map((k) => ({ key: k, def: idx.sections[k] })), { key: 'footer', def: { type: 'sr-footer' } }];
+const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.flatMap((k) => (k === 'hero' ? [{ key: k, def: idx.sections[k] }, { key: 'visitanos', def: { type: 'sr-visitanos' } }] : [{ key: k, def: idx.sections[k] }])), { key: 'footer', def: { type: 'sr-footer' } }];
 const tpl = (n) => JSON.parse(fs.readFileSync(T + "templates/page." + n + ".json", "utf8").replace(/^[^{]*/, "")).sections.main;
 const PAGES = [{ key: "p_talleres", def: tpl("talleres") }, { key: "p_tortas", def: tpl("tortas") }, { key: "p_gift", def: tpl("gift-cards") }];
 const pagesOut = {};
@@ -69,7 +66,7 @@ for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true })
   const jsOut = def.type === "sr-header" ? js.replace(/if \(!\(touch[^\n]*return;/, "") : js;
   let rec = { key, type: def.type, html: fix(html), css, js: jsOut };
   if (key === "kuchen") rec.js = "";
-  if (key === "kuchen") rec.html = rec.html.replace(/<p class="kc-gh">1[\s\S]*?(?=<p class="kc-fine">)/, '<a class="kc-go" href="/kuchen" style="text-decoration:none"><span>Elige tu kuchen y pide tu cotización</span></a>\n          ');
+  if (key === "kuchen") rec.html = rec.html.replace(/<p class="kc-gh">1[\s\S]*?(?=<p class="kc-fine">)/, '<a class="kc-go" href="/kuchen" style="text-decoration:none"><span>Cotizar mi kuchen</span></a>\n          ');
   if (key === "p_tortas") {
     let h = rec.html.replace(/<div class="tl-vid"[\s\S]*?<\/div>\s*(?=<\/div>\s*<\/section>)/, "");
     const a = h.indexOf('<section class="tl-hero"'), b = h.indexOf('<div class="tl-w" id="tl-pasos">'), c = h.indexOf('<section class="tl-insp"');

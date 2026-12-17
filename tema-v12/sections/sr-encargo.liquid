@@ -2,6 +2,7 @@
 .sr .encargo{position:relative;overflow:hidden;isolation:isolate;background:#0C0D0F}
 .sr .en-bg{position:absolute;left:0;right:0;top:0;height:min(176vw,820px);z-index:-1;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 9%,#000 26%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 9%,#000 26%,#000 78%,transparent 100%)}
 .sr .encargo .sec-head{margin-bottom:min(86vw,360px)}
+.sr .en-bg video{display:block;width:100%;height:100%;object-fit:contain;background:#0C0D0F}
 .sr .en-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:.95}
 .sr .en-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,15,.5) 0%,rgba(12,13,15,.74) 14%,rgba(12,13,15,.7) 38%,rgba(12,13,15,.04) 54%,rgba(12,13,15,.04) 78%,rgba(12,13,15,.4) 100%)}
 .sr .encargo .sec-head h2,.sr .encargo .sec-head p,.sr .encargo .steps strong,.sr .encargo .steps span{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.5)}
@@ -23,14 +24,14 @@
 @media (max-width:899px){
 .sr .en-bg{position:relative;height:auto;margin:0 16px;padding-top:6px;z-index:0;-webkit-mask-image:none;mask-image:none;border-radius:22px;overflow:hidden}
 .sr .en-bg::after{display:none}
-.sr .en-bg img{height:auto;max-height:none;aspect-ratio:3/4;object-fit:contain;object-position:50% 50%;opacity:1;border-radius:22px;background:#0C0D0F}
+.sr .en-bg img,.sr .en-bg video{height:auto;max-height:none;aspect-ratio:3/4;object-fit:contain;object-position:50% 50%;opacity:1;border-radius:22px;background:#0C0D0F}
 .sr .encargo .sec-head{margin-bottom:22px;padding-top:22px}
 }
 </style>
 <div class="sr">
   <section id="encargos" class="encargo">
     <a class="en-cover" href="{{ section.settings.enlace }}" target="_blank" rel="noopener" aria-label="{{ section.settings.boton }}" tabindex="-1"></a>
-    <div class="en-bg" aria-hidden="true"><img src="{{ 'sr-encargo-corazon.jpg' | file_url }}" alt="" width="1000" height="1250" loading="lazy"></div>
+    <div class="en-bg" aria-hidden="true"><video id="enVid" src="/video/tortas.mp4" poster="/video/tortas-poster.jpg" width="720" height="960" autoplay muted loop playsinline preload="metadata"></video></div>
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Tortas por encargo</p>
@@ -56,6 +57,7 @@
   </section>
 </div>
 <script>
+(function () { var v = document.getElementById('enVid'); if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
 /* "Quiero una así" (Conoce nuestro trabajo) y "Encargar torta de novios" ahora abren la página de tortas con la idea ya escrita */
 (function () {
   var url = {{ section.settings.enlace | json }};
