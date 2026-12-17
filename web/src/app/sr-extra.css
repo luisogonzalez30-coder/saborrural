@@ -50,12 +50,12 @@
 .sr .vs-go{grid-column:1/-1;align-items:flex-start}
 .sr .vs-go .btn{margin-top:8px}
 @media(min-width:900px){
-.sr .vs-grid{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto}
+.sr .vs-grid{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto}
 .sr .vs-rate{grid-column:1;grid-row:1}
 .sr .vs-pet{grid-column:2;grid-row:1}
 .sr .vs-hrs{grid-column:3;grid-row:1}
-.sr .vs-map{grid-column:1/3;grid-row:2/4}
-.sr .vs-go{grid-column:3;grid-row:2/4;justify-content:center}
+.sr .vs-go{grid-column:1/-1;grid-row:2;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sr .vs-go .btn{margin-top:0}
 }
 .sr .vs-hrs .vs-sub b{display:block;color:#fff;font-weight:800}.sr .vs-hrs .vs-sub{line-height:1.3}
 .sr .kc-links{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}.sr .kc-links span{display:none}
