@@ -38,7 +38,7 @@
 ## Tortas por encargo
 - Incluye tortas infantiles (tema, colores y mensaje a elección), tortas de aniversario y fechas especiales, y diseños a gusto del cliente.
 - Cómo se encarga: 1) el cliente cuenta su idea (se puede adjuntar una imagen de referencia); 2) recibe propuesta y valor; 3) reserva la fecha con un abono; 4) la retira en Licantén.
-- Despacho a Curicó y Talca: se consulta por WhatsApp.
+- Retiro gratis en el local; el delivery se coordina por WhatsApp (instrucción del dueño, dic-2026; no nombrar ciudades).
 - Conviene encargar con anticipación.
 
 ## Lo que NO está confirmado (derivar a WhatsApp, no inventar)
