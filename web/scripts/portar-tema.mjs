@@ -48,7 +48,7 @@ for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true })
   const jsOut = def.type === "sr-header" ? js.replace(/if \(!\(touch[^\n]*return;/, "") : js;
   let rec = { key, type: def.type, html: fix(html), css, js: jsOut };
   if (key === "kuchen") rec.js = "";
-  if (key === "kuchen") rec.html = rec.html.replace(/<p class="kc-gh">1[\s\S]*?(?=<p class="kc-fine">)/, '<a class="kc-go" href="/kuchen" style="text-decoration:none"><span>Elige tu kuchen y paga en línea</span></a>\n          ');
+  if (key === "kuchen") rec.html = rec.html.replace(/<p class="kc-gh">1[\s\S]*?(?=<p class="kc-fine">)/, '<a class="kc-go" href="/kuchen" style="text-decoration:none"><span>Elige tu kuchen y pide tu cotización</span></a>\n          ');
   if (key === "p_tortas") {
     let h = rec.html.replace(/<div class="tl-vid"[\s\S]*?<\/div>\s*(?=<\/div>\s*<\/section>)/, "");
     const a = h.indexOf('<section class="tl-hero"'), b = h.indexOf('<div class="tl-w" id="tl-pasos">'), c = h.indexOf('<section class="tl-insp"');

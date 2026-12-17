@@ -5,7 +5,7 @@ import { TortaConfigurator } from "@/components/TortaConfigurator";
 import { getCakeCatalog, getSettings } from "@/lib/catalog";
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: "Tortas por encargo", description: "Elige el sabor y el tamaño, mira el valor al tiro, paga en línea y retira gratis en Licantén." };
+export const metadata: Metadata = { title: "Tortas por encargo", description: "Elige el sabor y el tamaño, mira el valor al tiro, pide tu cotización por WhatsApp y retira gratis en Licantén." };
 const t = (pages as unknown as Record<string, { css: string; pre: string; post: string }>).p_tortas;
 
 export default async function Tortas() {
