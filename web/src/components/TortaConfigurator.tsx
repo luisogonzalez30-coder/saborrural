@@ -128,7 +128,7 @@ export function TortaConfigurator({ flavors, prices, s }: { flavors: CakeFlavor[
         <button type="submit" className="tl-go" disabled={!ready}>Solicitar cotización por WhatsApp</button>
         <a className="tl-wa" href={prefer} target="_blank" rel="noopener">Prefiero consultar por WhatsApp</a>
         <p className="tl-esp-2">¿Diseño, fondant o algo especial? <a href={esp} target="_blank" rel="noopener">Escríbenos</a></p>
-        <p className="tl-fine">Te enviamos la cotización formal por WhatsApp con el total; coordinamos el pago ahí y retiras gratis en el local. Tortas sin diseño: mínimo {s.cake_min_days - 1} días completos de anticipación.</p>
+        <p className="tl-fine">Te enviamos la cotización formal por WhatsApp con el total; coordinamos el pago ahí. Retiro gratis en el local; delivery a coordinar. Tortas sin diseño: mínimo {s.cake_min_days - 1} días completos de anticipación.</p>
       </aside>
     </form>
   );

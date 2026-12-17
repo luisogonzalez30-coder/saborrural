@@ -17,7 +17,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabor-rural-web-redes8
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "Sabor Rural · Cafetería y pastelería en Licantén", template: "%s · Sabor Rural" },
-  description: "Tortas por encargo, kuchen, pastelería y café en Ruta J-60 km 95, Licantén. Pide en línea y retira gratis.",
+  description: "Tortas por encargo, kuchen, pastelería y café en Ruta J-60 km 95, Licantén. Cotiza por WhatsApp y retira gratis en el local.",
   openGraph: { type: "website", locale: "es_CL", siteName: "Sabor Rural", images: ["/img/terraza.jpg"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0C0D0F" };
