@@ -72,8 +72,6 @@
                   {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
                   {%- if block.settings.pick != blank -%}
                     <button type="button" class="btn btn-primary" data-pick="{{ block.settings.pick | escape }}" data-name="{{ block.settings.title | escape }}">Quiero una así</button>
-                  {%- else -%}
-                    <a class="btn btn-ghost" href="/pages/carta" data-close-dz>Ver en la carta</a>
                   {%- endif -%}
                 </div>
               </article>

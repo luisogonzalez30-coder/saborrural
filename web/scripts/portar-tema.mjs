@@ -19,6 +19,26 @@ for (const f of fs.readdirSync("public/img/old")) if (SKIP.test(f)) fs.rmSync("p
 for (const f of fs.readdirSync(T + "archivos")) if (!SKIP.test(f)) fs.copyFileSync(T + "archivos/" + f, "public/img/old/" + f);
 for (const f of fs.readdirSync(T + "assets")) fs.copyFileSync(T + "assets/" + f, "public/old/" + f);
 for (const [k, v] of Object.entries(MAP)) fs.copyFileSync(v.startsWith("../") ? "public/img/" + v.slice(3) : "public/img/g/" + v + ".jpg", "public/img/old/" + k);
+// el resto de las fotos propias (public/img/g) que aún no estaban en la galería "Conoce nuestro trabajo"
+const EXTRA = [
+  ["torta-novios", "Tortas de novios", "Torta de novios", "Torta rectangular con figuras de novios y bordes de crema.", "Quiero una torta de novios."],
+  ["torta-roja-perlas", "Tortas corazón", "Corazón rojo con perlas doradas", "Corazón de crema roja con perlas y detalles dorados.", "Quiero una torta corazón roja con perlas doradas."],
+  ["torta-mariposas-rosa", "Tortas de crema", "Mariposas rosa", "Crema rosa con mariposas y perlas.", "Quiero una torta rosa con mariposas."],
+  ["torta-amarilla-dorada", "Tortas de crema", "Amarillo y dorado", "Crema blanca con trazos amarillos y esferas doradas.", "Quiero una torta amarilla y dorada."],
+  ["torta-azul-amarilla", "Tortas de crema", "Azul y amarillo", "Crema blanca con rosetas azules y amarillas.", "Quiero una torta azul y amarilla."],
+  ["torta-nuez-caramelizada", "Tortas de crema", "Nuez caramelizada", "Crema con goteo de chocolate y nuez caramelizada.", "Quiero una torta con nuez caramelizada."],
+  ["torta-rosetas", "Tortas de crema", "Rosetas de colores", "Rosetas de crema rosa, celeste y lila.", "Quiero una torta de rosetas de colores."],
+  ["tarta-limon-frambuesa", "Tartas y postres", "Tarta de limón y frambuesa", "Merengue, limón y frambuesa sobre masa quebrada.", ""],
+  ["vitrina-tartas", "Tartas y postres", "Nuestra vitrina", "Tartas y postres de la vitrina del local.", ""],
+  ["cookie-oreo", "Cookies", "Cookie Oreo", "Cookie grande con trozos de Oreo.", ""],
+  ["cookie-pistacho-b", "Cookies", "Cookie de pistacho", "", ""],
+  ["cookie-smores", "Cookies", "Cookie s'mores", "Cookie con chocolate y marshmallow.", ""],
+  ["cookie-limon-amapola", "Cookies", "Cookie de limón y amapola", "", ""],
+  ["cafe-latte-art", "Café", "Latte art", "Café de especialidad preparado al momento.", ""],
+  ["cafe-espresso", "Café", "Espresso", "", ""],
+  ["cafe-tamper", "Café", "Preparación del espresso", "", ""],
+];
+for (const [f] of EXTRA) fs.copyFileSync("public/img/g/" + f + ".jpg", "public/img/old/sr-x-" + f + ".jpg");
 const AVAIL = new Set(fs.readdirSync("public/img/old"));
 const out = []; const arguments_page = (k) => k.startsWith("p_");
 const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.map((k) => ({ key: k, def: idx.sections[k] })), { key: 'footer', def: { type: 'sr-footer' } }];
@@ -39,6 +59,7 @@ for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true })
   let blocks0 = (def.block_order || Object.keys(def.blocks || {})).map((id) => ({ id, type: def.blocks[id].type, settings: def.blocks[id].settings || {}, shopify_attributes: "" }));
   blocks0 = blocks0.filter((b) => !b.settings.file || AVAIL.has(b.settings.file));
   if (def.type === "sr-trabajo") blocks0.push({ id: "bluey", type: "obra", settings: { file: "sr-g-bluey.jpg", group: "Tortas infantiles", title: "Bluey", text: "Diseño personalizado: tú eliges tema, colores y mensaje.", pick: "Quiero una torta de Bluey." } });
+  if (def.type === "sr-trabajo") for (const [f, group, title, text, pick] of EXTRA) blocks0.push({ id: "x-" + f, type: "obra", settings: { file: "sr-x-" + f + ".jpg", group, title, text, pick }, shopify_attributes: "" });
   const blocks = blocks0;
   let html = await e.parseAndRender(body, { section: { id: key, settings, blocks }, routes: { root_url: "/" }, shop: { name: "Sabor Rural" } });
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
