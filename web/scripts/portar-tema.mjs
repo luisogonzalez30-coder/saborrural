@@ -38,7 +38,7 @@ const EXTRA = [
 for (const [f] of EXTRA) fs.copyFileSync("public/img/g/" + f + ".jpg", "public/img/old/sr-x-" + f + ".jpg");
 const AVAIL = new Set(fs.readdirSync("public/img/old"));
 const out = []; const arguments_page = (k) => k.startsWith("p_");
-const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.flatMap((k) => (k === 'hero' ? [{ key: k, def: idx.sections[k] }, { key: 'visitanos', def: { type: 'sr-visitanos' } }] : [{ key: k, def: idx.sections[k] }])), { key: 'footer', def: { type: 'sr-footer' } }];
+const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.flatMap((k) => (k === 'hero' ? [{ key: k, def: idx.sections[k] }, { key: 'explora', def: { type: 'sr-explora' } }, { key: 'visitanos', def: { type: 'sr-visitanos' } }] : [{ key: k, def: idx.sections[k] }])), { key: 'footer', def: { type: 'sr-footer' } }];
 const tpl = (n) => JSON.parse(fs.readFileSync(T + "templates/page." + n + ".json", "utf8").replace(/^[^{]*/, "")).sections.main;
 const PAGES = [{ key: "p_talleres", def: tpl("talleres") }, { key: "p_tortas", def: tpl("tortas") }, { key: "p_gift", def: tpl("gift-cards") }];
 const pagesOut = {};
@@ -62,7 +62,7 @@ for (const { key, def } of [...ORDER, ...PAGES.map((p) => ({ ...p, page: true })
   const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
   const js = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n;\n");
   html = html.replace(/<style[^>]*>[\s\S]*?<\/style>/g, "").replace(/<script[^>]*>[\s\S]*?<\/script>/g, "");
-  const fix = (t) => t.replace(/<link[^>]*(fonts\.googleapis|fonts\.gstatic)[^>]*>\s*/g, "").replaceAll("/pages/talleres", "/talleres").replaceAll("/#talleres", "/talleres").replaceAll("/pages/carta", "/carta").replaceAll("/pages/gift-cards", "/gift-cards").replaceAll("/pages/tortas", "/tortas").replaceAll("/collections/", "/carta#").replaceAll("target=\"_blank\" rel=\"noopener\"", "");
+  const fix = (t) => t.replace(/<link[^>]*(fonts\.googleapis|fonts\.gstatic)[^>]*>\s*/g, "").replaceAll("/#trabajo", "/galeria").replaceAll("/#encargos", "/tortas").replaceAll("/#novios", "/novios").replaceAll("/#cookies", "/cookies").replaceAll("/#kuchen", "/kuchen").replaceAll("/#cafe", "/cafe").replaceAll("/#llegar", "/visitanos").replaceAll("href=\"#encargos\"", "href=\"/tortas\"").replaceAll("/pages/talleres", "/talleres").replaceAll("/#talleres", "/talleres").replaceAll("/pages/carta", "/carta").replaceAll("/pages/gift-cards", "/gift-cards").replaceAll("/pages/tortas", "/tortas").replaceAll("/collections/", "/carta#").replaceAll("target=\"_blank\" rel=\"noopener\"", "");
   const jsOut = def.type === "sr-header" ? js.replace(/if \(!\(touch[^\n]*return;/, "") : js;
   let rec = { key, type: def.type, html: fix(html), css, js: jsOut };
   if (key === "kuchen") rec.js = "";
