@@ -35,7 +35,7 @@
 .sr .ex .eyebrow{color:var(--pink)}
 
 /* Visítanos: reseñas, mapa, pet friendly y cómo llegar con protagonismo */
-.sr .vs{padding-top:clamp(40px,7vw,80px)}
+.sr .vs{padding-top:clamp(16px,3vw,32px)}
 .sr .vs-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
 .sr .vs-card{display:flex;flex-direction:column;gap:6px;padding:20px 18px;border-radius:22px;border:1px solid rgba(245,154,172,.4);background:linear-gradient(160deg,#3A1620,#12090C 75%);color:#F3F1EA;text-decoration:none}
 .sr .vs-card strong{font:800 1.35rem/1.1 var(--font-display);color:#fff}
