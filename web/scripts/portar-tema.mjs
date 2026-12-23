@@ -38,7 +38,7 @@ const EXTRA = [
 for (const [f] of EXTRA) fs.copyFileSync("public/img/g/" + f + ".jpg", "public/img/old/sr-x-" + f + ".jpg");
 const AVAIL = new Set(fs.readdirSync("public/img/old"));
 const out = []; const arguments_page = (k) => k.startsWith("p_");
-const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.flatMap((k) => (k === 'hero' ? [{ key: k, def: idx.sections[k] }, { key: 'visitanos', def: { type: 'sr-visitanos' } }] : [{ key: k, def: idx.sections[k] }])), { key: 'footer', def: { type: 'sr-footer' } }];
+const ORDER = [{ key: 'header', def: { type: 'sr-header' } }, ...idx.order.filter((k) => k !== 'llegar').flatMap((k) => (k === 'hero' ? [{ key: k, def: idx.sections[k] }, { key: 'visitanos', def: { type: 'sr-visitanos' } }] : [{ key: k, def: idx.sections[k] }])), { key: 'footer', def: { type: 'sr-footer' } }];
 const tpl = (n) => JSON.parse(fs.readFileSync(T + "templates/page." + n + ".json", "utf8").replace(/^[^{]*/, "")).sections.main;
 const PAGES = [{ key: "p_talleres", def: tpl("talleres") }, { key: "p_tortas", def: tpl("tortas") }, { key: "p_gift", def: tpl("gift-cards") }];
 const pagesOut = {};
