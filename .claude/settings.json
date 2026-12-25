@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "luis-skills": {
+      "source": { "source": "github", "repo": "luisogonzalez30-coder/claude-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "skills-luis@luis-skills": true
+  }
+}
